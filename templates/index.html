@@ -1,1 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Inquiro AI</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
 
+<body>
+
+<div class="chat-container">
+
+<h1>🤖 Inquiro AI</h1>
+
+<div class="chat-box" id="chatbox">
+
+{% if request.form.get('question') %}
+<div class="user-message">
+    {{ request.form['question'] }}
+</div>
+{% endif %}
+
+{% if answer %}
+<div class="bot-message">
+    {{ answer }}
+</div>
+{% endif %}
+
+{% if debug %}
+<div class="ai-debug">
+    {{ debug }}
+</div>
+{% endif %}
+
+</div>
+
+<form method="POST" enctype="multipart/form-data">
+
+<div class="upload-box">
+    <input type="file" name="file">
+</div>
+
+<div class="chat-input">
+<input type="text" name="question" placeholder="Ask your data anything..." required>
+<button type="submit">Send</button>
+</div>
+
+</form>
+
+</div>
+
+<script>
+    var chatbox = document.getElementById("chatbox");
+    chatbox.scrollTop = chatbox.scrollHeight;
+</script>
+
+</body>
+</html>
